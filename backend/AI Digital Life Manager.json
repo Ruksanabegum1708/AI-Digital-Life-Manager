@@ -1,4 +1,12 @@
 {
-  "tasks": [],
+  "tasks": [
+    {
+      "id": 1782982649517,
+      "title": "Learn",
+      "date": "2026-07-02",
+      "time": "14:28",
+      "completed": true
+    }
+  ],
   "memory": []
 }
