@@ -5,10 +5,11 @@ from datetime import datetime
 from flask import Flask, request, jsonify, send_from_directory
 from pathlib import Path
 
-app = Flask(__name__)
+FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
+
+app = Flask(__name__, static_folder=str(FRONTEND), static_url_path="")
 
 FILE_NAME = "AI Digital Life Manager.json"
-FRONTEND = Path(__file__).parent.parent / "frontend"
 
 def load():
     if os.path.exists(FILE_NAME):
@@ -21,18 +22,6 @@ def save(data):
 @app.route("/")
 def home():
     return send_from_directory(FRONTEND, "index.html")
-
-@app.route("/css/<path:filename>")
-def css(filename):
-    return send_from_directory(FRONTEND / "css", filename)
-
-@app.route("/js/<path:filename>")
-def js(filename):
-    return send_from_directory(FRONTEND / "js", filename)
-
-@app.route("/images/<path:filename>")
-def images(filename):
-    return send_from_directory(FRONTEND / "images", filename)
 
 @app.route("/tasks", methods=["GET"])
 def get_tasks():
@@ -59,7 +48,7 @@ def update_task(task_id):
     for t in data["tasks"]:
         if str(t["id"]) == str(task_id):
             t.update(b)
-            print(f"✅ Updated: {t['title']} → {t}")
+            print(f" Updated: {t['title']} → {t}")
     save(data)
     return jsonify({"status": "updated"})
 
@@ -134,7 +123,7 @@ Today's date is {today}.
             save(data)
 
             reply = reply.split("SAVE_TASK:")[0].strip()
-            reply += "\n\n✅ I've saved this to your tasks!"
+            reply += "\n\n I've saved this to your tasks!"
         except:
             pass
 
@@ -171,5 +160,5 @@ def save_memory():
     return jsonify({"status": "Remembered"})
 
 if __name__ == "__main__":
-    print("🧠 LifeOS running at http://127.0.0.1:8000")
+    print("LifeOS running at http://127.0.0.1:8000")
     app.run(port=8000, debug=True)

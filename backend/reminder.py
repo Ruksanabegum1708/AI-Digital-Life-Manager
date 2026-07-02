@@ -24,11 +24,11 @@ def check_reminders():
             task["date"] == current_date and
             task["time"] == current_time
         ):
-            print(f"🔔 REMINDER: {task['title']} is due now!")
+            print(f" REMINDER: {task['title']} is due now!")
 
 
 if __name__ == "__main__":
-    print("🔔 Reminder service running...")
+    print(" Reminder service running...")
     while True:
         check_reminders()
         time.sleep(30)
