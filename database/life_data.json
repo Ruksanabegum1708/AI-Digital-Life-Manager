@@ -1,0 +1,16 @@
+{
+    "tasks": [
+        {
+            "id": 1782965345378,
+            "title": "DSA",
+            "description": "",
+            "date": "2026-07-02",
+            "time": "09:40",
+            "priority": "Medium",
+            "completed": false,
+            "pinned": false,
+            "created": "2026-07-02 09:39"
+        }
+    ],
+    "memory": []
+}

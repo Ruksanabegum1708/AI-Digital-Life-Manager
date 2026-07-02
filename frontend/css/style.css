@@ -1,0 +1,529 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#222;
+}
+
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+
+.sidebar{
+
+    width:240px;
+
+    background:#1e293b;
+
+    color:white;
+
+    padding:30px 20px;
+
+}
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+.menu{
+
+    list-style:none;
+
+}
+
+.menu li{
+
+    padding:15px;
+
+    margin-bottom:10px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.menu li:hover{
+
+    background:#334155;
+
+}
+
+.active{
+
+    background:#2563eb;
+
+}
+
+.main{
+
+    flex:1;
+
+    padding:35px;
+
+}
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.header h1{
+
+    font-size:34px;
+
+}
+
+#todayDate{
+
+    margin-top:5px;
+
+    color:gray;
+
+}
+
+#darkModeBtn{
+
+    padding:12px 18px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+}
+
+#darkModeBtn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.card h3{
+
+    color:#2563eb;
+
+    margin-bottom:15px;
+
+}
+
+.card h2{
+
+    font-size:32px;
+
+}
+
+.progressContainer{
+
+    width:100%;
+
+    height:15px;
+
+    background:#ddd;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-top:10px;
+
+}
+
+.progressBar{
+
+    width:0%;
+
+    height:100%;
+
+    background:#22c55e;
+
+    transition:.5s;
+
+}
+
+.toolbar{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+}
+
+.toolbar input{
+
+    flex:1;
+
+}
+
+.toolbar input,
+.toolbar select{
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+}
+
+.taskForm{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.taskForm h2{
+
+    margin-bottom:20px;
+
+}
+
+.taskForm input,
+.taskForm textarea,
+.taskForm select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:15px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+}
+
+.taskForm textarea{
+
+    resize:none;
+
+}
+
+#addTaskBtn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+}
+
+#addTaskBtn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.aiCard{
+
+    background:#eef6ff;
+
+    border-left:6px solid #2563eb;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    margin-bottom:25px;
+
+}
+
+.aiCard h2{
+
+    margin-bottom:10px;
+
+}
+
+.calendarCard{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+#taskList{
+
+    margin-top:20px;
+
+}
+
+.task{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    margin-bottom:18px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.taskDetails h3{
+
+    margin-bottom:10px;
+
+}
+
+.taskDetails p{
+
+    margin-bottom:6px;
+
+    color:#555;
+
+}
+
+.high{
+
+    background:#ef4444;
+
+    color:white;
+
+    padding:5px 12px;
+
+    border-radius:20px;
+
+}
+
+.medium{
+
+    background:#f59e0b;
+
+    color:white;
+
+    padding:5px 12px;
+
+    border-radius:20px;
+
+}
+
+.low{
+
+    background:#10b981;
+
+    color:white;
+
+    padding:5px 12px;
+
+    border-radius:20px;
+
+}
+
+.taskButtons button{
+
+    padding:10px 15px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    margin-left:10px;
+
+}
+
+.complete{
+
+    background:#22c55e;
+
+    color:white;
+
+}
+
+.edit{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.delete{
+
+    background:#ef4444;
+
+    color:white;
+
+}
+
+.dark{
+
+    background:#111827;
+
+    color:white;
+
+}
+
+.dark .main{
+
+    background:#111827;
+
+}
+
+.dark .card,
+.dark .task,
+.dark .taskForm,
+.dark .calendarCard{
+
+    background:#1f2937;
+
+    color:white;
+
+}
+
+.dark .toolbar input,
+.dark .toolbar select,
+.dark .taskForm input,
+.dark .taskForm textarea,
+.dark .taskForm select{
+
+    background:#374151;
+
+    color:white;
+
+    border:none;
+
+}
+
+@media(max-width:1000px){
+
+.cards{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:700px){
+
+.container{
+
+flex-direction:column;
+
+}
+
+.sidebar{
+
+width:100%;
+
+}
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+.toolbar{
+
+flex-direction:column;
+
+}
+
+.task{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:15px;
+
+}
+
+}
